@@ -1,16 +1,55 @@
-# React + Vite
+# SmartJob — AI Career Prep Generator
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+An AI-powered placement prep tool built for Indian engineering students preparing for campus placements. Enter a target role and get a complete, personalized prep plan — powered by Google's Gemini API.
 
-Currently, two official plugins are available:
+**Live demo:** _(link added after deployment)_
+**Companion project:** [Tech Job Market Analytics Dashboard](https://github.com/Prakash-365code/tech-job-market-dashboard)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Why this project
 
-## React Compiler
+My first project, the **Tech Job Market Analytics Dashboard**, analyzed 5,758 real tech job postings to identify which skills the market actually demands. SmartJob is the natural next step: it turns that market awareness into a **personalized, actionable prep plan** — so students don't just know *what* skills are in demand, they get a concrete path to *build* them.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the Oxlint configuration
+- 🎯 **AI-generated milestone roadmap** — 4-6 week-by-week phases grouped into 4 milestones (Core Concepts → Build & Practice → Mock Interviews → Apply & Track), each with skill levels and checkable tasks
+- 📊 **Market insights panel** — demand level, fresher/experienced salary estimates, and top hiring companies for the role
+- 🔥 **Daily Challenge** — one DSA, one aptitude, and one communication question per day, cached locally so it stays consistent throughout the day
+- 🎓 **Certification tracker** — domain-relevant certifications with completion tracking
+- 📈 **Skill Progress Dashboard** — live progress bars per skill based on completed tasks
+- 🧠 **10-question mock quiz** with instant scoring
+- 🏆 **Readiness Score** — a weighted score (quiz + task completion + certifications) with a job-readiness level after each quiz
+- 🛠️ Curated **project and internship suggestions**, HR interview questions, and links to prep platforms (LeetCode, GeeksforGeeks, HackerRank, Internshala, and more)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Tech Stack
+
+- **React 19** + **Vite** — frontend framework and build tooling
+- **Tailwind CSS v4** — utility-first styling
+- **Google Gemini API** (`gemini-flash-latest`) — structured JSON generation via `responseSchema`
+- **Vercel** — deployment
+
+## How it works
+
+SmartJob sends a single structured prompt to Gemini per role, requesting a strict JSON schema covering the roadmap, market insights, certifications, daily challenge, and quiz. This keeps the app to one API call per generation while guaranteeing consistent, parseable output — no manual text parsing required.
+
+## Running locally
+
+```bash
+git clone https://github.com/Prakash-365code/smartjob.git
+cd smartjob
+npm install
+```
+
+Create a `.env` file in the root with your own [Gemini API key](https://aistudio.google.com/apikey):
+```
+VITE_GEMINI_API_KEY=your_key_here
+```
+
+```bash
+npm run dev
+```
+
+## Author
+
+**Prakash T**
+Final-year B.Tech IT, Panimalar Engineering College, Chennai
+[https://www.linkedin.com/in/prakash-t-166493315/] · [GitHub](https://github.com/Prakash-365code)
