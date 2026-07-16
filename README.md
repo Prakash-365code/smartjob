@@ -2,7 +2,7 @@
 
 An AI-powered placement prep tool built for Indian engineering students preparing for campus placements. Enter a target role and get a complete, personalized prep plan — powered by Google's Gemini API.
 
-**Live demo:** _(link added after deployment)_
+**Live demo:** [smartjob-psi.vercel.app](https://smartjob-psi.vercel.app)
 **Companion project:** [Tech Job Market Analytics Dashboard](https://github.com/Prakash-365code/tech-job-market-dashboard)
 
 ## Why this project
